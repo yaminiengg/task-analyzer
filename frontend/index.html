@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Smart Task Analyzer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Smart Task Analyzer</h1>
+      <p>Analyze tasks and get top suggestions.</p>
+    </header>
+    <main class="grid">
+      <section class="panel">
+        <h2>Input</h2>
+        <label>Paste JSON array of tasks:</label>
+        <textarea id="jsonbox" placeholder='[{"title":"Fix login","due_date":"2025-11-30","estimated_hours":3,"importance":8,"dependencies":[]}]'></textarea>
+        <label>Or add single task</label>
+        <input id="title" placeholder="Title" />
+        <input id="due_date" placeholder="Due date YYYY-MM-DD" />
+        <input id="estimated_hours" placeholder="Estimated hours" />
+        <input id="importance" placeholder="Importance 1-10" />
+        <input id="dependencies" placeholder="Dependencies (comma separated ids)" />
+        <label>Strategy</label>
+        <select id="strategy">
+          <option value="smart">Smart Balance</option>
+          <option value="fastest">Fastest Wins</option>
+          <option value="highimpact">High Impact</option>
+          <option value="deadline">Deadline Driven</option>
+        </select>
+        <div class="buttons">
+          <button id="addTaskBtn">Add Task</button>
+          <button id="analyzeBtn">Analyze Tasks</button>
+          <button id="suggestBtn">Top 3 Suggestions</button>
+        </div>
+        <h4>Local tasks</h4>
+        <pre id="localTasks">[]</pre>
+        <button id="clearBtn">Clear</button>
+      </section>
+      <section class="panel">
+        <h2>Results</h2>
+        <div id="results"></div>
+        <h3>Top Suggestions</h3>
+        <div id="suggestions"></div>
+        <h3>Raw response</h3>
+        <pre id="raw">No response</pre>
+      </section>
+    </main>
+  </div>
+<script src="script.js"></script>
+</body>
+</html>
